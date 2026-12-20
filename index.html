@@ -580,6 +580,7 @@
 }
 
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }
 body { margin: 0; background: var(--bg); color: var(--ink); font: 400 16px/1.55 var(--f-ui); -webkit-text-size-adjust: 100%; }
 a { color: var(--link); }
 :focus-visible { outline: 3px solid var(--link); outline-offset: 2px; }
@@ -667,7 +668,9 @@ svg.mk { display: block; fill: currentColor; }
 .s-contact { font-size: 14px; line-height: 1.25; text-align: right; white-space: nowrap; }
 .s-contact small { display: block; opacity: .75; }
 .s-cart { display: flex; align-items: center; gap: 8px; min-height: 46px; padding: 0 14px; text-decoration: none; color: inherit; font-weight: 600; white-space: nowrap; }
-.s-cats { display: flex; gap: 6px 22px; flex-wrap: wrap; padding: 12px 20px; font-size: 15px; font-weight: 600; }
+.s-cats { display: flex; gap: 6px 22px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; padding: 12px 20px; font-size: 15px; font-weight: 600; }
+.s-cats::-webkit-scrollbar { display: none; }
+.s-cats span { flex: none; white-space: nowrap; }
 .s-hero { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 24px; padding: 32px 20px 28px; align-items: stretch; }
 .s-hero h3 { font-family: var(--d-display); font-weight: var(--d-head-weight); text-transform: var(--d-head-case); letter-spacing: var(--d-head-track); font-size: clamp(36px, 5.4vw, 64px); line-height: .98; margin-bottom: 16px; }
 .s-hero p { font-size: 17px; max-width: 46ch; margin-bottom: 22px; }
@@ -1866,14 +1869,8 @@ svg.mk { display: block; fill: currentColor; }
 html { scroll-padding-top: calc(env(safe-area-inset-top, 0px) + 64px); }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--bg); }
-.topnav { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: var(--bg); border-bottom: 1px solid var(--line); }
-.topnav-in { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: thin; padding: 8px max(16px, env(safe-area-inset-right, 0px)) 8px max(16px, env(safe-area-inset-left, 0px)); max-width: 1180px; margin-inline: auto; }
-.topnav a { flex: none; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 12px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); text-decoration: none; font-size: 15px; white-space: nowrap; }
-.topnav a b { font-weight: 700; }
-.topnav a:hover { border-color: var(--ink); }
-.topnav a[aria-current="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
-.topnav .tn-all { font-weight: 700; }
 .toc { padding-block: 4px 28px; display: grid; gap: 8px; }
+.toc-hint { font-size: 16px; font-weight: 600; }
 .toc-h { font: 700 17px/1.3 var(--f-ui); margin-top: 14px; color: var(--muted); letter-spacing: .02em; }
 .toc .pick { padding-block: 4px 0; }
 .d-next { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; margin-top: 36px; padding-top: 18px; border-top: 1px solid var(--d-line); }
@@ -1881,7 +1878,52 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .d-next a:hover { background: var(--d-ink); color: var(--d-bg); }
 .d-next a[href="#toc"] { order: 0; }
 @media (max-width: 640px) { .d-next a { flex: 1 1 100%; justify-content: center; } .d-next span { display: none; } }
-.totop { position: fixed; right: max(16px, calc(env(safe-area-inset-right, 0px) + 12px)); bottom: max(16px, calc(env(safe-area-inset-bottom, 0px) + 12px)); z-index: 25; min-height: 48px; padding: 0 16px; display: inline-flex; align-items: center; background: var(--ink); color: var(--bg); text-decoration: none; font: 600 15px/1 var(--f-ui); box-shadow: 0 4px 14px rgba(0,0,0,.25); }
+/* ---------- просмотр по одному варианту (включает скрипт) ---------- */
+html.js .d-next { display: none; }
+.vbar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: var(--panel); color: var(--ink); border-bottom: 3px solid var(--ink); box-shadow: 0 6px 16px rgb(0 0 0 / .14); font-family: var(--f-ui); }
+.vbar-in { max-width: 1180px; margin-inline: auto; display: flex; align-items: center; gap: 12px; min-height: 66px; padding: 8px max(16px, env(safe-area-inset-right, 0px)) 8px max(16px, env(safe-area-inset-left, 0px)); }
+.vb-all { flex: none; display: inline-flex; align-items: center; gap: 6px; min-height: 46px; padding: 0 14px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); text-decoration: none; font-weight: 600; font-size: 15px; }
+.vb-all:hover { border-color: var(--ink); }
+.vb-id { flex: 1; min-width: 0; display: flex; align-items: center; gap: 12px; }
+.vb-letter { flex: none; display: grid; place-items: center; width: 46px; height: 46px; background: var(--ink); color: var(--panel); font: 700 26px/1 var(--f-ui); }
+.vb-text { min-width: 0; display: grid; gap: 2px; }
+.vb-name { font: 700 18px/1.2 var(--f-ui); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.vb-pos { color: var(--muted); font-size: 13px; line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-variant-numeric: tabular-nums; }
+.vb-steps { display: none; gap: 8px; flex: none; }
+.vb-steps a { display: inline-flex; align-items: center; gap: 8px; min-height: 46px; padding: 0 14px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); text-decoration: none; font-weight: 600; font-size: 15px; white-space: nowrap; max-width: 260px; }
+.vb-steps a span { overflow: hidden; text-overflow: ellipsis; }
+.vb-steps a:hover { border-color: var(--ink); }
+.vb-steps .vb-next { background: var(--ink); color: var(--panel); border-color: var(--ink); }
+.vnav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 8px max(12px, env(safe-area-inset-right, 0px)) calc(8px + env(safe-area-inset-bottom, 0px)) max(12px, env(safe-area-inset-left, 0px)); background: var(--panel); border-top: 1px solid var(--line); box-shadow: 0 -6px 16px rgb(0 0 0 / .14); font-family: var(--f-ui); }
+.vnav a { min-width: 0; display: grid; align-content: center; gap: 2px; min-height: 58px; padding: 6px 12px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); text-decoration: none; }
+.vnav .vn-next { text-align: right; background: var(--ink); color: var(--panel); border-color: var(--ink); }
+.vnav small { font-size: 13px; opacity: .8; }
+.vnav b { font-size: 15px; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+html.one body { padding-bottom: calc(86px + env(safe-area-inset-bottom, 0px)); }
+@media (max-width: 520px) { .vb-wide { display: none; } .vb-all { padding: 0 12px; } .vbar-in { gap: 10px; } .vb-name { font-size: 17px; } }
+@media (min-width: 900px) { .vb-steps { display: flex; } .vnav { display: none !important; } html.one body { padding-bottom: 0; } }
+/* сначала магазин, потом знак, палитра и шрифты */
+.board > .wrap { display: flex; flex-direction: column; }
+.board .d-head { order: 1; }
+.board .wrap > .cap { order: 2; }
+.board .site { order: 3; }
+.board .row-cards { order: 4; }
+.board .row3 { order: 5; margin: 36px 0 0; }
+.board .d-next { order: 6; }
+@media (max-width: 640px) {
+  .board > .wrap { display: flex; flex-direction: column; gap: 24px; }
+  .board .d-head, .board .row3, .board .row-cards { display: contents; }
+  .board .d-kicker { order: 1; }
+  .board .d-name { order: 2; margin-top: -12px; }
+  .board .d-idea { order: 3; margin-top: -10px; }
+  .board .wrap > .cap { order: 4; margin-bottom: -12px; }
+  .board .site { order: 5; margin-bottom: 0; }
+  .board .phone-spec { order: 6; }
+  .board .row-cards > .spec:not(.phone-spec) { order: 7; }
+  .board .d-ref { order: 8; }
+  .board .row3 > .spec { order: 9; }
+  .board .d-next { order: 10; }
+}
 /* ---------- итог ---------- */
 .outro { padding-block: 44px 56px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 22px; }
 .outro h2 { font: 700 26px/1.2 var(--f-ui); }
@@ -1913,33 +1955,14 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 </svg>
 
 <header class="wrap intro" id="top">
-  <p class="meta">Камчаткафуд · варианты оформления сайта · версия 8 · 19.12.2026</p>
-  <h1>Семнадцать направлений облика</h1>
+  <p class="meta">Камчаткафуд · варианты оформления сайта · версия 9 · 20.12.2026</p>
+  <h1>Семнадцать вариантов оформления</h1>
   <p class="lead">Статичные образцы, по которым выбирается общий стиль сайта, магазина внутри мессенджеров и знака. Это ещё не готовый сайт: выбранный вариант мы превратим в живой прототип, который можно будет прокликать.</p>
   <p class="note"><b>Все названия, цены, вес, сроки и сведения о вылове на образцах — примеры для оценки стиля, а не данные магазина.</b> Ассортимент взят из постов магазина в VK и Telegram (2022–2024). Фото товаров на сайте будут только настоящие: здесь вместо них места под съёмку с подписью, какой кадр нужен.</p>
 </header>
-<nav class="topnav" aria-label="Быстрый переход по направлениям"><div class="topnav-in">
-  <a class="tn-all" href="#toc">Все</a>
-  <a href="#night" data-id="night"><b>А</b> Ночной улов</a>
-  <a href="#label" data-id="label"><b>Б</b> Ценник</a>
-  <a href="#volcano" data-id="volcano"><b>В</b> Край вулканов</a>
-  <a href="#stripe" data-id="stripe"><b>Г</b> Красная полоса</a>
-  <a href="#white" data-id="white"><b>Д</b> Красное на белом</a>
-  <a href="#bento" data-id="bento"><b>Е</b> Плитка</a>
-  <a href="#soft" data-id="soft"><b>Ж</b> Мягкая ночь</a>
-  <a href="#salmon" data-id="salmon"><b>З</b> Лосось на льду</a>
-  <a href="#roe" data-id="roe"><b>И</b> Икринка</a>
-  <a href="#dinner" data-id="dinner"><b>К</b> Что на ужин</a>
-  <a href="#taste" data-id="taste"><b>Л</b> Цвет по вкусу</a>
-  <a href="#flags" data-id="flags"><b>М</b> Свод сигналов</a>
-  <a href="#sonar" data-id="sonar"><b>Н</b> Эхолот</a>
-  <a href="#deep" data-id="deep"><b>О</b> Глубина</a>
-  <a href="#basalt" data-id="basalt"><b>П</b> Сера и базальт</a>
-  <a href="#tin" data-id="tin"><b>Р</b> Консервная банка</a>
-  <a href="#net" data-id="net"><b>С</b> Сеть и буй</a>
-</div></nav>
 
-<nav class="wrap toc" id="toc" aria-label="Все направления">
+<nav class="wrap toc" id="toc" aria-label="Все варианты">
+  <p class="toc-hint">Нажмите на вариант, чтобы открыть его. Дальше листайте кнопками «Назад» и «Дальше».</p>
   <h2 class="toc-h">Ближе к Магаданрыбе</h2>
   <div class="pick">
   <a href="#stripe"><span class="chip3" aria-hidden="true"><i style="background:#0B0B0C"></i><i style="background:#C8161D"></i><i style="background:#FFFFFF"></i><i style="background:#7A0B0E"></i></span><span><b>Г. Красная полоса</b><small>Ближе всего к Магаданрыбе: тёмное дерево, красные полосы</small></span></a>
@@ -1974,7 +1997,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
   </div>
 </nav>
 
-<section class="wrap" aria-labelledby="v-title"><div class="verdict">
+<section class="wrap" id="advice" aria-labelledby="v-title"><div class="verdict">
   <h2 id="v-title">Что мы советуем</h2>
   <p><b>Если вам важен стиль Магаданрыбы</b> — «Красная полоса» (Г) для главной, шапки и баннеров и «Красное на белом» (Д) для каталога, карточки и корзины. Сайт узнаётся с первого экрана, а покупать удобно: на светлом легче читать, и цвет рыбы и икры не искажается. Из «Ценника» (Б) стоит взять блок фактов о товаре: вылов, обработка, хранение, цена за килограмм.</p>
   <p><b>Если хочется аппетитнее</b> — «Икринка» (И) с рецептами из «Что на ужин» (К): фирменная глянцевая икра узнаётся сразу, а рецепт дня даёт повод заходить каждый вечер.</p>
@@ -1987,7 +2010,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 <section class="board dir-a" id="night" aria-labelledby="a-title">
   <div class="wrap">
     <header class="d-head">
-      <p class="d-kicker">Направление А · по мотивам Магаданрыбы, спокойнее</p>
+      <p class="d-kicker">Вариант А · по мотивам Магаданрыбы, спокойнее</p>
       <h2 class="d-name" id="a-title">Ночной улов</h2>
       <p class="d-idea">Тёмная сцена и красный цвет икры: продукт подан крупно и драматично, как у Магаданрыбы, а каталог и корзина светлые, чтобы читать и выбирать было легко.</p>
       <div class="d-ref">
@@ -2091,7 +2114,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
         </div></div>
       </div>
     </div>
-    <nav class="d-next" aria-label="Соседние направления"><span></span><a href="#toc">Все направления</a><a href="#label">Б. Ценник →</a></nav>
+    <nav class="d-next" aria-label="Соседние варианты"><a href="#white">← Д. Красное на белом</a><a href="#toc">Все варианты</a><a href="#roe">И. Икринка →</a></nav>
   </div>
 </section>
 
@@ -2099,7 +2122,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 <section class="board dir-b" id="label" aria-labelledby="b-title">
   <div class="wrap">
     <header class="d-head">
-      <p class="d-kicker">Направление Б · заметно дальше от Магаданрыбы</p>
+      <p class="d-kicker">Вариант Б · заметно дальше от Магаданрыбы</p>
       <h2 class="d-name" id="b-title">Ценник</h2>
       <p class="d-idea">Информация и есть дизайн: каждый товар подан как честная этикетка с рыбного ряда — откуда, как обработан, при какой температуре хранится, сколько стоит килограмм.</p>
       <div class="d-ref">
@@ -2202,7 +2225,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
         </div></div>
       </div>
     </div>
-    <nav class="d-next" aria-label="Соседние направления"><a href="#night">← А. Ночной улов</a><a href="#toc">Все направления</a><a href="#volcano">В. Край вулканов →</a></nav>
+    <nav class="d-next" aria-label="Соседние варианты"><a href="#net">← С. Сеть и буй</a><a href="#toc">Все варианты</a><a href="#bento">Е. Плитка →</a></nav>
   </div>
 </section>
 
@@ -2210,7 +2233,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 <section class="board dir-c" id="volcano" aria-labelledby="c-title">
   <div class="wrap">
     <header class="d-head">
-      <p class="d-kicker">Направление В · самое самостоятельное</p>
+      <p class="d-kicker">Вариант В · самое самостоятельное</p>
       <h2 class="d-name" id="c-title">Край вулканов</h2>
       <p class="d-idea">Камчатка как место: глубокий океан, ледник и тёплый цвет морошки. Спокойный природный облик, который продаёт происхождение продукта, а не только сам продукт.</p>
       <div class="d-ref">
@@ -2315,7 +2338,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
         </div></div>
       </div>
     </div>
-    <nav class="d-next" aria-label="Соседние направления"><a href="#label">← Б. Ценник</a><a href="#toc">Все направления</a><a href="#stripe">Г. Красная полоса →</a></nav>
+    <nav class="d-next" aria-label="Соседние варианты"><a href="#salmon">← З. Лосось на льду</a><a href="#toc">Все варианты</a><a href="#soft">Ж. Мягкая ночь →</a></nav>
   </div>
 </section>
 
@@ -2323,7 +2346,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 <section class="board dir-d" id="stripe" aria-labelledby="d-title">
   <div class="wrap">
     <header class="d-head">
-      <p class="d-kicker">Направление Г · ближе всего к Магаданрыбе</p>
+      <p class="d-kicker">Вариант Г · ближе всего к Магаданрыбе</p>
       <h2 class="d-name" id="d-title">Красная полоса</h2>
       <p class="d-idea">Тот самый стиль, который вам нравится: тёмное дерево, красные полосы с рваным краем, узкие заглавные буквы и продукт на тёмном — но со своим знаком и удобный на телефоне.</p>
       <div class="d-ref">
@@ -2427,7 +2450,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
         </div></div>
       </div>
     </div>
-    <nav class="d-next" aria-label="Соседние направления"><a href="#volcano">← В. Край вулканов</a><a href="#toc">Все направления</a><a href="#white">Д. Красное на белом →</a></nav>
+    <nav class="d-next" aria-label="Соседние варианты"><span></span><a href="#toc">Все варианты</a><a href="#white">Д. Красное на белом →</a></nav>
   </div>
 </section>
 
@@ -2435,7 +2458,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 <section class="board dir-e" id="white" aria-labelledby="e-title">
   <div class="wrap">
     <header class="d-head">
-      <p class="d-kicker">Направление Д · палитра и шрифты Магаданрыбы на светлом</p>
+      <p class="d-kicker">Вариант Д · палитра и шрифты Магаданрыбы на светлом</p>
       <h2 class="d-name" id="e-title">Красное на белом</h2>
       <p class="d-idea">Те же красный, чёрный и узкие заглавные, что у Магаданрыбы, но на белом фоне: легче читать, товар выглядит свежим, а «тот самый стиль» узнаётся по красным полосам.</p>
       <div class="d-ref">
@@ -2539,7 +2562,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
         </div></div>
       </div>
     </div>
-    <nav class="d-next" aria-label="Соседние направления"><a href="#stripe">← Г. Красная полоса</a><a href="#toc">Все направления</a><a href="#bento">Е. Плитка →</a></nav>
+    <nav class="d-next" aria-label="Соседние варианты"><a href="#stripe">← Г. Красная полоса</a><a href="#toc">Все варианты</a><a href="#night">А. Ночной улов →</a></nav>
   </div>
 </section>
 
@@ -2548,7 +2571,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 <section class="board dir-f" id="bento" aria-labelledby="bento-title">
   <div class="wrap">
     <header class="d-head">
-      <p class="d-kicker">Направление Е · тренд 2026: плиточная сетка, крупный текст</p>
+      <p class="d-kicker">Вариант Е · тренд 2026: плиточная сетка, крупный текст</p>
       <h2 class="d-name" id="bento-title">Плитка</h2>
       <p class="d-idea">Главная собрана из плиток, как витрина: в каждой одна мысль — товар, доставка в холоде, самовывоз, подборка. Светлый прохладный фон, крупный текст 18 px, мягкие углы.</p>
       <div class="d-ref">
@@ -2651,7 +2674,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
         </div></div>
       </div>
     </div>
-    <nav class="d-next" aria-label="Соседние направления"><a href="#white">← Д. Красное на белом</a><a href="#toc">Все направления</a><a href="#soft">Ж. Мягкая ночь →</a></nav>
+    <nav class="d-next" aria-label="Соседние варианты"><a href="#label">← Б. Ценник</a><a href="#toc">Все варианты</a><a href="#salmon">З. Лосось на льду →</a></nav>
   </div>
 </section>
 
@@ -2659,7 +2682,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 <section class="board dir-g" id="soft" aria-labelledby="soft-title">
   <div class="wrap">
     <header class="d-head">
-      <p class="d-kicker">Направление Ж · тёмная, но щадящая глаза тема</p>
+      <p class="d-kicker">Вариант Ж · тёмная, но щадящая глаза тема</p>
       <h2 class="d-name" id="soft-title">Мягкая ночь</h2>
       <p class="d-idea">Тёмный сайт без резкого контраста: графитовый фон вместо чёрного, неяркий белый текст, приглушённый коралловый акцент. Удобно вечером и при слабом свете, глаза не устают.</p>
       <div class="d-ref">
@@ -2763,7 +2786,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
         </div></div>
       </div>
     </div>
-    <nav class="d-next" aria-label="Соседние направления"><a href="#bento">← Е. Плитка</a><a href="#toc">Все направления</a><a href="#salmon">З. Лосось на льду →</a></nav>
+    <nav class="d-next" aria-label="Соседние варианты"><a href="#volcano">← В. Край вулканов</a><a href="#toc">Все варианты</a><a href="#outro">Как выбирать →</a></nav>
   </div>
 </section>
 
@@ -2771,7 +2794,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 <section class="board dir-h" id="salmon" aria-labelledby="salmon-title">
   <div class="wrap">
     <header class="d-head">
-      <p class="d-kicker">Направление З · минимализм: главное — товар</p>
+      <p class="d-kicker">Вариант З · минимализм: главное — товар</p>
       <h2 class="d-name" id="salmon-title">Лосось на льду</h2>
       <p class="d-idea">Белый лист, ледяной голубой и цвет лосося. Огромные заголовки и фото во всю ширину, всё остальное убрано: покупатель смотрит на рыбу, а не на оформление.</p>
       <div class="d-ref">
@@ -2874,7 +2897,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
         </div></div>
       </div>
     </div>
-    <nav class="d-next" aria-label="Соседние направления"><a href="#soft">← Ж. Мягкая ночь</a><a href="#toc">Все направления</a><a href="#roe">И. Икринка →</a></nav>
+    <nav class="d-next" aria-label="Соседние варианты"><a href="#bento">← Е. Плитка</a><a href="#toc">Все варианты</a><a href="#volcano">В. Край вулканов →</a></nav>
   </div>
 </section>
 
@@ -2883,7 +2906,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 <section class="board dir-i" id="roe" aria-labelledby="roe-title">
   <div class="wrap">
     <header class="d-head">
-      <p class="d-kicker">Направление И · аппетитное: фирменная икринка</p>
+      <p class="d-kicker">Вариант И · аппетитное: фирменная икринка</p>
       <h2 class="d-name" id="roe-title">Икринка</h2>
       <p class="d-idea">Сайт узнают по одной детали — глянцевой икре. Она в шапке, в главном блоке, в корзине (корзина буквально наполняется икринками), в загрузке и в знаке. Тёплая тёмная сцена, сочный округлый шрифт, оранжевый цвет икры.</p>
       <div class="d-ref three">
@@ -2991,7 +3014,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
         </div></div>
       </div>
     </div>
-    <nav class="d-next" aria-label="Соседние направления"><a href="#salmon">← З. Лосось на льду</a><a href="#toc">Все направления</a><a href="#dinner">К. Что на ужин →</a></nav>
+    <nav class="d-next" aria-label="Соседние варианты"><a href="#night">← А. Ночной улов</a><a href="#toc">Все варианты</a><a href="#dinner">К. Что на ужин →</a></nav>
   </div>
 </section>
 
@@ -2999,7 +3022,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 <section class="board dir-j" id="dinner" aria-labelledby="dinner-title">
   <div class="wrap">
     <header class="d-head">
-      <p class="d-kicker">Направление К · аппетитное: продаём ужин, а не рыбу</p>
+      <p class="d-kicker">Вариант К · аппетитное: продаём ужин, а не рыбу</p>
       <h2 class="d-name" id="dinner-title">Что на ужин</h2>
       <p class="d-idea">Главная отвечает на вопрос, который человек задаёт себе каждый вечер: что приготовить. Рецепт дня с фото блюда, время и порции, и одна кнопка «Всё для ужина — в корзину». Названия блюд набраны как в меню хорошего ресторана.</p>
       <div class="d-ref three">
@@ -3116,7 +3139,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
         </div></div>
       </div>
     </div>
-    <nav class="d-next" aria-label="Соседние направления"><a href="#roe">← И. Икринка</a><a href="#toc">Все направления</a><a href="#taste">Л. Цвет по вкусу →</a></nav>
+    <nav class="d-next" aria-label="Соседние варианты"><a href="#roe">← И. Икринка</a><a href="#toc">Все варианты</a><a href="#taste">Л. Цвет по вкусу →</a></nav>
   </div>
 </section>
 
@@ -3124,7 +3147,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 <section class="board dir-k" id="taste" aria-labelledby="taste-title">
   <div class="wrap">
     <header class="d-head">
-      <p class="d-kicker">Направление Л · аппетитное: у каждого вкуса свой цвет</p>
+      <p class="d-kicker">Вариант Л · аппетитное: у каждого вкуса свой цвет</p>
       <h2 class="d-name" id="taste-title">Цвет по вкусу</h2>
       <p class="d-idea">Сайт как витрина вкусов: икра — глянцевая оранжевая, лосось — полосы на филе, краб — красный панцирь, мидии — тёмная раковина. Цвет и узор категории продолжаются в карточках и на страницах, поэтому каждый раздел ощущается по-своему.</p>
       <div class="d-ref three">
@@ -3233,7 +3256,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
         </div></div>
       </div>
     </div>
-    <nav class="d-next" aria-label="Соседние направления"><a href="#dinner">← К. Что на ужин</a><a href="#toc">Все направления</a><a href="#flags">М. Свод сигналов →</a></nav>
+    <nav class="d-next" aria-label="Соседние варианты"><a href="#dinner">← К. Что на ужин</a><a href="#toc">Все варианты</a><a href="#flags">М. Свод сигналов →</a></nav>
   </div>
 </section>
 
@@ -3242,7 +3265,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 <section class="board dir-l" id="flags" aria-labelledby="flags-title">
   <div class="wrap">
     <header class="d-head">
-      <p class="d-kicker">Направление М · тёмное и особенное: морской свод сигналов</p>
+      <p class="d-kicker">Вариант М · тёмное и особенное: морской свод сигналов</p>
       <h2 class="d-name" id="flags-title">Свод сигналов</h2>
       <p class="d-idea">Ночное море и морские сигнальные флаги — язык, которым корабли говорят друг с другом. Знак — сигнальный вымпел с буквой «К». К праздникам сайт «расцвечивается» гирляндой флагов, как корабль в порту. Иллюминатор вместо обычной рамки для фото.</p>
       <div class="d-ref three">
@@ -3351,7 +3374,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
         </div></div>
       </div>
     </div>
-    <nav class="d-next" aria-label="Соседние направления"><a href="#taste">← Л. Цвет по вкусу</a><a href="#toc">Все направления</a><a href="#sonar">Н. Эхолот →</a></nav>
+    <nav class="d-next" aria-label="Соседние варианты"><a href="#taste">← Л. Цвет по вкусу</a><a href="#toc">Все варианты</a><a href="#sonar">Н. Эхолот →</a></nav>
   </div>
 </section>
 
@@ -3359,7 +3382,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 <section class="board dir-m" id="sonar" aria-labelledby="sonar-title">
   <div class="wrap">
     <header class="d-head">
-      <p class="d-kicker">Направление Н · тёмное и особенное: судовой эхолот</p>
+      <p class="d-kicker">Вариант Н · тёмное и особенное: судовой эхолот</p>
       <h2 class="d-name" id="sonar-title">Эхолот</h2>
       <p class="d-idea">Главный экран — экран судового эхолота: глубинная шкала, янтарная линия дна, а товары видны как косяки рыбы — нажал на отметку, открылся товар. Строгий «приборный» шрифт и тёмная бирюза, как в рубке ночью.</p>
       <div class="d-ref three">
@@ -3478,7 +3501,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
         </div></div>
       </div>
     </div>
-    <nav class="d-next" aria-label="Соседние направления"><a href="#flags">← М. Свод сигналов</a><a href="#toc">Все направления</a><a href="#deep">О. Глубина →</a></nav>
+    <nav class="d-next" aria-label="Соседние варианты"><a href="#flags">← М. Свод сигналов</a><a href="#toc">Все варианты</a><a href="#deep">О. Глубина →</a></nav>
   </div>
 </section>
 
@@ -3486,7 +3509,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 <section class="board dir-n" id="deep" aria-labelledby="deep-title">
   <div class="wrap">
     <header class="d-head">
-      <p class="d-kicker">Направление О · тёмное и особенное: погружение</p>
+      <p class="d-kicker">Вариант О · тёмное и особенное: погружение</p>
       <h2 class="d-name" id="deep-title">Глубина</h2>
       <p class="d-idea">Сайт как погружение: чем ниже по странице, тем глубже и темнее вода, а по ней рассыпан светящийся планктон — фирменная деталь. Сбоку — шкала глубины, она же навигация по разделам. Спокойный синий вечером легче для глаз, чем чёрный.</p>
       <div class="d-ref three">
@@ -3593,7 +3616,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
         </div></div>
       </div>
     </div>
-    <nav class="d-next" aria-label="Соседние направления"><a href="#sonar">← Н. Эхолот</a><a href="#toc">Все направления</a><a href="#basalt">П. Сера и базальт →</a></nav>
+    <nav class="d-next" aria-label="Соседние варианты"><a href="#sonar">← Н. Эхолот</a><a href="#toc">Все варианты</a><a href="#basalt">П. Сера и базальт →</a></nav>
   </div>
 </section>
 
@@ -3602,7 +3625,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 <section class="board dir-o" id="basalt" aria-labelledby="basalt-title">
   <div class="wrap">
     <header class="d-head">
-      <p class="d-kicker">Направление П · тёмное и особенное: вулканический камень</p>
+      <p class="d-kicker">Вариант П · тёмное и особенное: вулканический камень</p>
       <h2 class="d-name" id="basalt-title">Сера и базальт</h2>
       <p class="d-idea">Камчатка из камня: шестигранные базальтовые столбы — фирменный узор, а цвет — жёлтая сера с вулканических фумарол. Фото товара в шестиграннике, по краю — тонкий раскалённый шов, как трещина в лаве.</p>
       <div class="d-ref three">
@@ -3709,7 +3732,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
         </div></div>
       </div>
     </div>
-    <nav class="d-next" aria-label="Соседние направления"><a href="#deep">← О. Глубина</a><a href="#toc">Все направления</a><a href="#tin">Р. Консервная банка →</a></nav>
+    <nav class="d-next" aria-label="Соседние варианты"><a href="#deep">← О. Глубина</a><a href="#toc">Все варианты</a><a href="#tin">Р. Консервная банка →</a></nav>
   </div>
 </section>
 
@@ -3717,7 +3740,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 <section class="board dir-p" id="tin" aria-labelledby="tin-title">
   <div class="wrap">
     <header class="d-head">
-      <p class="d-kicker">Направление Р · тёмное и особенное: консервная банка</p>
+      <p class="d-kicker">Вариант Р · тёмное и особенное: консервная банка</p>
       <h2 class="d-name" id="tin-title">Консервная банка</h2>
       <p class="d-idea">Магазин как полка с банками: винно-тёмный фон, жестяные крышки с бликом и бумажные этикетки с красными полосами. Каждый товар — своя «банка» с этикеткой, а фото — в круге крышки. Узнаётся сразу и хорошо работает для подарков.</p>
       <div class="d-ref three">
@@ -3830,7 +3853,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
         </div></div>
       </div>
     </div>
-    <nav class="d-next" aria-label="Соседние направления"><a href="#basalt">← П. Сера и базальт</a><a href="#toc">Все направления</a><a href="#net">С. Сеть и буй →</a></nav>
+    <nav class="d-next" aria-label="Соседние варианты"><a href="#basalt">← П. Сера и базальт</a><a href="#toc">Все варианты</a><a href="#net">С. Сеть и буй →</a></nav>
   </div>
 </section>
 
@@ -3838,7 +3861,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 <section class="board dir-q" id="net" aria-labelledby="net-title">
   <div class="wrap">
     <header class="d-head">
-      <p class="d-kicker">Направление С · тёмное и особенное: рыболовная сеть</p>
+      <p class="d-kicker">Вариант С · тёмное и особенное: рыболовная сеть</p>
       <h2 class="d-name" id="net-title">Сеть и буй</h2>
       <p class="d-idea">Ночное зелёное море, узор рыболовной сети и линия поплавков — как верхний край трала. Поплавки служат разделителями и индикаторами: например, сколько товаров в корзине. Очень крупные узкие заголовки читаются издалека, даже с телефона в руке.</p>
       <div class="d-ref three">
@@ -3946,7 +3969,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
         </div></div>
       </div>
     </div>
-    <nav class="d-next" aria-label="Соседние направления"><a href="#tin">← Р. Консервная банка</a><a href="#toc">Все направления</a><a href="#outro">Как выбирать →</a></nav>
+    <nav class="d-next" aria-label="Соседние варианты"><a href="#tin">← Р. Консервная банка</a><a href="#toc">Все варианты</a><a href="#label">Б. Ценник →</a></nav>
   </div>
 </section>
 
@@ -3980,27 +4003,87 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
   </div>
 </section>
 
-<a class="totop" href="#top" hidden>↑ Наверх</a>
 <script>
 (() => {
-  const links = new Map([...document.querySelectorAll('.topnav a[data-id]')].map(a => [a.dataset.id, a]));
-  const bar = document.querySelector('.topnav-in');
-  let current = null;
-  const io = new IntersectionObserver(entries => {
-    for (const e of entries) {
-      if (!e.isIntersecting) continue;
-      const a = links.get(e.target.id);
-      if (!a || a === current) continue;
-      if (current) current.removeAttribute('aria-current');
-      a.setAttribute('aria-current', 'true'); current = a;
-      const left = a.offsetLeft - bar.clientWidth / 2 + a.clientWidth / 2;
-      bar.scrollTo({ left, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  const root = document.documentElement;
+  const links = [...document.querySelectorAll('.toc .pick a[href^="#"]')];
+  const order = links.map(a => {
+    const id = a.getAttribute('href').slice(1);
+    const title = a.querySelector('b').textContent.trim();
+    const m = title.match(/^(\S+)\.\s*(.+)$/);
+    const pick = a.closest('.pick');
+    const group = pick && pick.previousElementSibling ? pick.previousElementSibling.textContent.trim() : '';
+    return { id, title, letter: m ? m[1] : '', name: m ? m[2] : title, group, link: a, sec: document.getElementById(id) };
+  }).filter(v => v.sec);
+  if (!order.length) return;
+  root.classList.add('js');
+  const home = [...document.querySelectorAll('.intro, .toc, #advice, .outro')];
+
+  const bar = document.createElement('div');
+  bar.className = 'vbar'; bar.hidden = true;
+  bar.innerHTML = '<div class="vbar-in">'
+    + '<a class="vb-all" href="#toc"><span aria-hidden="true">☰</span> Все<span class="vb-wide"> варианты</span></a>'
+    + '<div class="vb-id"><span class="vb-letter"></span><span class="vb-text"><b class="vb-name"></b><small class="vb-pos"></small></span></div>'
+    + '<span class="vb-steps"><a class="vb-prev"><span></span></a><a class="vb-next"><span></span></a></span>'
+    + '</div>';
+  order[0].sec.parentNode.insertBefore(bar, document.querySelector('section.board'));
+  const nav = document.createElement('nav');
+  nav.className = 'vnav'; nav.hidden = true; nav.setAttribute('aria-label', 'Соседние варианты');
+  nav.innerHTML = '<a class="vn-prev"><small>← Назад</small><b></b></a><a class="vn-next"><small>Дальше →</small><b></b></a>';
+  document.body.appendChild(nav);
+
+  const q = (el, sel) => el.querySelector(sel);
+  const baseTitle = document.title;
+  let last = null;
+  const setLink = (a, href, label, text) => { a.href = href; a.setAttribute('aria-label', label); const t = q(a, 'b') || q(a, 'span'); t.textContent = text; };
+
+  function show() {
+    const id = decodeURIComponent(location.hash.slice(1));
+    const i = order.findIndex(v => v.id === id);
+    if (i < 0) {
+      root.classList.remove('one');
+      order.forEach(v => { v.sec.hidden = true; });
+      home.forEach(el => { el.hidden = false; });
+      bar.hidden = true; nav.hidden = true;
+      document.title = baseTitle;
+      if (id === 'toc' && last) {
+        const a = order.find(v => v.id === last).link;
+        a.scrollIntoView({ block: 'center', behavior: 'instant' });
+        a.focus({ preventScroll: true });
+      } else if (id && document.getElementById(id)) {
+        document.getElementById(id).scrollIntoView({ behavior: 'instant' });
+      }
+      return;
     }
-  }, { rootMargin: '-45% 0px -50% 0px' });
-  document.querySelectorAll('section.board[id]').forEach(sec => io.observe(sec));
-  const up = document.querySelector('.totop');
-  const onScroll = () => { up.hidden = window.scrollY < 900; };
-  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+    const v = order[i], p = order[i - 1], n = order[i + 1];
+    root.classList.add('one');
+    home.forEach(el => { el.hidden = true; });
+    order.forEach(o => { o.sec.hidden = o !== v; });
+    bar.hidden = false; nav.hidden = false;
+    q(bar, '.vb-letter').textContent = v.letter;
+    q(bar, '.vb-name').textContent = v.name;
+    q(bar, '.vb-pos').textContent = (i + 1) + ' из ' + order.length + (v.group ? ' · ' + v.group : '');
+    const prevHref = p ? '#' + p.id : '#toc', prevText = p ? p.title : 'Список вариантов';
+    const nextHref = n ? '#' + n.id : '#outro', nextText = n ? n.title : 'Как выбирать';
+    setLink(q(bar, '.vb-prev'), prevHref, 'Назад: ' + prevText, '← ' + prevText);
+    q(bar, '.vb-prev').hidden = !p;
+    setLink(q(bar, '.vb-next'), nextHref, 'Дальше: ' + nextText, nextText + ' →');
+    setLink(q(nav, '.vn-prev'), prevHref, 'Назад: ' + prevText, prevText);
+    setLink(q(nav, '.vn-next'), nextHref, 'Дальше: ' + nextText, nextText);
+    document.title = v.letter + '. ' + v.name + ' — ' + baseTitle;
+    window.scrollTo({ top: 0, behavior: 'instant' });
+    const h = q(v.sec, '.d-name');
+    if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); }
+    last = v.id;
+  }
+
+  addEventListener('hashchange', show);
+  addEventListener('keydown', e => {
+    if (!root.classList.contains('one') || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    if (e.key === 'ArrowRight') location.hash = q(nav, '.vn-next').getAttribute('href');
+    if (e.key === 'ArrowLeft') location.hash = q(nav, '.vn-prev').getAttribute('href');
+  });
+  show();
 })();
 </script>
 
